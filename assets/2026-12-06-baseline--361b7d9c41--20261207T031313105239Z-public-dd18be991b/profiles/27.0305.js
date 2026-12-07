@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("profiles/27.0305",{"program":{"cip":"27.0305","title":"Financial Mathematics","title_source":"cip_title","field":"Mathematics and statistics","cip2":"27","cip4":"27.03","total":742,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

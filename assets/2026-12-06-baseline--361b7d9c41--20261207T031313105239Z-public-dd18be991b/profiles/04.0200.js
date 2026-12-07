@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("profiles/04.0200",{"program":{"cip":"04.0200","title":"Pre-Architecture Studies","title_source":"program","field":"Architecture","cip2":"04","cip4":"04.02","total":72,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

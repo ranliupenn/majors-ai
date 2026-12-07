@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/README.md
+!/CITATION.txt
+!/CHANGELOG.md
+!/assets/
+!/assets/**

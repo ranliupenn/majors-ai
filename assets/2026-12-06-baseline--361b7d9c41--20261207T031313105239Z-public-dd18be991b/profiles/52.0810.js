@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("profiles/52.0810",{"program":{"cip":"52.0810","title":"Financial Risk Management","title_source":"cip_title","field":"Business and management","cip2":"52","cip4":"52.08","total":5,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

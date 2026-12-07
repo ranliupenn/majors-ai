@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("profiles/49.0109",{"program":{"cip":"49.0109","title":"Remote Aircraft Pilot","title_source":"program","field":"Transportation and materials moving","cip2":"49","cip4":"49.01","total":17,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

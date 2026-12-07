@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("profiles/31.0601",{"program":{"cip":"31.0601","title":"Outdoor Education","title_source":"cip_title","field":"Parks, recreation, and fitness","cip2":"31","cip4":"31.06","total":117,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

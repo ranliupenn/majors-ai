@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Majors &amp; AI Profiles</title>
+  <defs>
+    <path id="folds" d="M10 7C8.5 6.2 7 7.2 7 9V53C7 55 8.5 56 10 55L23 48V15L10 7ZM25 16L33 20L41 16V48L33 53L25 48V16ZM43 15L55 8C56.5 7 58 8 58 10V40L43 48V15Z"/>
+    <clipPath id="panel-clip"><use href="#folds"/></clipPath>
+  </defs>
+  <use href="#folds" fill="#263F49"/>
+  <path d="M7 41L23 32L33 36L41 31L58 22V30L41 39L33 44L23 40L7 49V41Z" fill="#C56830" clip-path="url(#panel-clip)"/>
+  <path d="M43 51L58 43V55C58 57 56.5 57.5 55 56.6L43 51Z" fill="#2E6FA7"/>
+</svg>
