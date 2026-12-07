@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/51.0799",{"full":{"rows":[{"code":"31-9099","title":"Healthcare Support Workers, All Other","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":1.0}]},"ba":{"rows":[{"code":"31-9099","title":"Healthcare Support Workers, All Other","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":1.0}]}});

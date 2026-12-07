@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/13.0406",{"full":{"rows":[{"code":"11-9033","title":"Education Administrators, Postsecondary","metrics":{"C_work":19.910293157533093,"A":16.574286286687368,"U":18.17478713813483,"C":34.7490734248222},"weight":1.0}]}});

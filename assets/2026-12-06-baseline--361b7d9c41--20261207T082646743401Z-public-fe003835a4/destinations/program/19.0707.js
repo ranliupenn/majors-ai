@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/19.0707",{"full":{"rows":[{"code":"25-9021","title":"Farm and Home Management Educators","metrics":{"C_work":6.931073536462608,"A":10.752694346289752,"U":9.33564487632509,"C":20.08833922261484},"weight":1.0}]}});

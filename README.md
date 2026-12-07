@@ -12,6 +12,7 @@ MAP helps students and the public explore AI exposure in occupations associated 
 - Linked occupations, bachelor's-or-below entry occupations, and observed destinations from the American Community Survey.
 - Patterns across majors, broad fields and the programs different groups complete.
 - Comparison downloads with exact values and citations, and printable profiles.
+- Shareable profile/comparison links and expandable lists of the occupations behind each estimate.
 
 ## Reading the measures
 
@@ -19,7 +20,7 @@ Higher scores indicate greater task-linked exposure. They do not predict individ
 
 ACS estimates describe broader degree fields and are shared across related majors. Program-score distributions and survey confidence intervals describe different kinds of variation.
 
-See [Data and methods](assets/2026-12-06-baseline--361b7d9c41--20261207T033953897726Z-public-dd18be991b/data-and-methods.html) for source references, populations, construction and limitations.
+See [Data and methods](assets/2026-12-06-baseline--361b7d9c41--20261207T082646743401Z-public-fe003835a4/data-and-methods.html) for source references, populations, construction and limitations.
 
 ## How to cite
 

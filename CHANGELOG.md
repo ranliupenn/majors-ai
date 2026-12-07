@@ -6,3 +6,7 @@
 - Comparison CSV bundles with citations, print styling, a Start over control, and a separate Data and methods page.
 - Main profile headings identify the specific major with its CIP code.
 - Crosswalk cards explain exact zero evidence and estimates based on one contributing occupation; numerical estimates are unchanged.
+- Shareable links reopen selected majors and destination definitions, with release-mismatch notices.
+- Expandable occupational breakdowns show crosswalk weights and native ACS field occupation shares, with aggregate-only data delivery.
+- Occupation lists show ten rows initially and reveal the next ten on request, with remaining counts and shares; ACS lists identify observed occupations.
+- Scatter hovers group major identity, destination definition, plotted scores, automation share and dot-size information; chart and card headings use Two forms of AI use.

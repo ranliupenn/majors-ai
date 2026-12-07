@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/51.0912",{"full":{"rows":[{"code":"29-1071","title":"Physician Assistants","metrics":{"C_work":1.8108384511773286,"A":5.936194370940583,"U":5.78700344799936,"C":11.72319781893994},"weight":0.5},{"code":"25-1071","title":"Health Specialties Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});

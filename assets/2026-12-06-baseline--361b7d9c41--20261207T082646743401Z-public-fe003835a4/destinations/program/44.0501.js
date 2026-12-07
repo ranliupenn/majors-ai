@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/44.0501",{"ba":{"rows":[{"code":"19-4061","title":"Social Science Research Assistants","metrics":{"C_work":21.303223904836255,"A":20.31225,"U":16.30812037037037,"C":36.62037037037037},"weight":1.0}]}});

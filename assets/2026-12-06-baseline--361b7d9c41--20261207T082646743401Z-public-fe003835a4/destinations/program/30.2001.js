@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/30.2001",{"full":{"rows":[{"code":"19-3094","title":"Political Scientists","metrics":{"C_work":8.406642749216298,"A":13.004230387288976,"U":34.64224428997021,"C":47.646474677259185},"weight":1.0}]}});

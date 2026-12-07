@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/51.3300",{"full":{"rows":[{"code":"29-1299","title":"Healthcare Diagnosing or Treating Practitioners, All Other","metrics":{"C_work":4.876290971081036,"A":9.329563957317877,"U":9.225303649058096,"C":18.55486760637597},"weight":1.0}]}});

@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/13.0301",{"full":{"rows":[{"code":"25-9031","title":"Instructional Coordinators","metrics":{"C_work":17.04597699609961,"A":8.858671999999999,"U":22.101328,"C":30.96},"weight":0.5},{"code":"25-1081","title":"Education Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});

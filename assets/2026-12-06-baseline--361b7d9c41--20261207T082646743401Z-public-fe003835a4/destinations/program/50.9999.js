@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/50.9999",{"full":{"rows":[{"code":"25-1121","title":"Art, Drama, and Music Teachers, Postsecondary","metrics":{"C_work":3.7124871086556177,"A":3.696642725598527,"U":4.682731123388582,"C":8.37937384898711},"weight":1.0}]}});

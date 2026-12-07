@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/13.0408",{"full":{"rows":[{"code":"11-9032","title":"Education Administrators, Kindergarten through Secondary","metrics":{"C_work":18.591390592784606,"A":11.341216270640354,"U":19.85491743858236,"C":31.196133709222714},"weight":1.0}]}});

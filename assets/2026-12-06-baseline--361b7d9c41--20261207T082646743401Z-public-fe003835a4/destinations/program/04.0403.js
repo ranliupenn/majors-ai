@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/04.0403",{"full":{"rows":[{"code":"19-3051","title":"Urban and Regional Planners","metrics":{"C_work":10.97530109192854,"A":7.173868033311981,"U":9.110565022421525,"C":16.284433055733505},"weight":0.5},{"code":"25-1031","title":"Architecture Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});
