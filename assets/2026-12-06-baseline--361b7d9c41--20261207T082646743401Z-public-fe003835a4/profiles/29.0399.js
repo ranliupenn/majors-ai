@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/29.0399",{"program":{"cip":"29.0399","title":"Military Applied Sciences, Other","title_source":"program","field":"Military technologies","cip2":"29","cip4":"29.03","total":68,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

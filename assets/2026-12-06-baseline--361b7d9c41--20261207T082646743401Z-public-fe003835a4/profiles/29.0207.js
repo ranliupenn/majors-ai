@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/29.0207",{"program":{"cip":"29.0207","title":"Cyber/Electronic Operations and Warfare","title_source":"cip_title","field":"Military technologies","cip2":"29","cip4":"29.02","total":499,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

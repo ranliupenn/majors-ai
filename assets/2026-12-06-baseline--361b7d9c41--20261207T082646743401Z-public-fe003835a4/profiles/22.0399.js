@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/22.0399",{"program":{"cip":"22.0399","title":"Legal Support Services, Other","title_source":"program","field":"Legal professions","cip2":"22","cip4":"22.03","total":153,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

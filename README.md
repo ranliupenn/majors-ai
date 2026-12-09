@@ -20,7 +20,7 @@ Higher scores indicate greater task-linked exposure. They do not predict individ
 
 ACS estimates describe broader degree fields and are shared across related majors. Program-score distributions and survey confidence intervals describe different kinds of variation.
 
-See [Data and methods](assets/2026-12-06-baseline--361b7d9c41--20261207T082646743401Z-public-fe003835a4/data-and-methods.html) for source references, populations, construction and limitations.
+See [Data and methods](assets/2026-12-08-earnings--97fc899175--20261209T001251051696Z-public-fe003835a4/data-and-methods.html) for source references, populations, construction and limitations.
 
 ## How to cite
 
@@ -28,8 +28,8 @@ The measures, samples, and limitations are described in the paper; please cite b
 
 Liu, R., &amp; Glave, C. Z. (2026a). <i>Degrees of exposure: Higher education and inequality in the age of generative AI</i> [Working paper]. University of Wisconsin–Madison.
 
-Liu, R., &amp; Glave, C. Z. (2026b). <i>MAP: Majors &amp; AI Profiles</i> (Release 2026-12-06-baseline) [Interactive data explorer]. <a href="https://ranliupenn.github.io/majors-ai/">https://ranliupenn.github.io/majors-ai/</a>
+Liu, R., &amp; Glave, C. Z. (2026b). <i>MAP: Majors &amp; AI Profiles</i> (Release 2026-12-08-earnings) [Interactive data explorer]. <a href="https://ranliupenn.github.io/majors-ai/">https://ranliupenn.github.io/majors-ai/</a>
 
 [Download citation text](CITATION.txt)
 
-Release 2026-12-06-baseline · Snapshot December 6, 2026
+Release 2026-12-08-earnings · Snapshot December 8, 2026

@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/15.1599",{"program":{"cip":"15.1599","title":"Engineering-Related Fields, Other","title_source":"program","field":"Engineering technologies","cip2":"15","cip4":"15.15","total":87,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/51.1108",{"program":{"cip":"51.1108","title":"Pre-Optometry Studies","title_source":"program","field":"Health professions","cip2":"51","cip4":"51.11","total":2,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});

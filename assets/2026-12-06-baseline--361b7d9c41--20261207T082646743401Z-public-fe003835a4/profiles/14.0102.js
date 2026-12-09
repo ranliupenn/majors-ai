@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("profiles/14.0102",{"program":{"cip":"14.0102","title":"Pre-Engineering","title_source":"program","field":"Engineering","cip2":"14","cip4":"14.01","total":15,"scores":{},"ranks":{"full":{"C_work":null,"A":null,"U":null},"ba":{"C_work":null,"A":null,"U":null},"acs":{"C_work":null,"A":null,"U":null}}},"acs_field":null});
