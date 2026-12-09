@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("destinations/program/51.2308",{"full":{"rows":[{"code":"29-1123","title":"Physical Therapists","metrics":{"C_work":0.26613938430564316,"A":3.4648609891717874,"U":4.583134328358209,"C":8.047995317529997},"weight":0.5},{"code":"25-1071","title":"Health Specialties Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});

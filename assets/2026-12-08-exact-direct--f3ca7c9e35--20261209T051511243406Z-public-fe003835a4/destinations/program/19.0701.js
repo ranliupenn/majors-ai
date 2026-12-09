@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/19.0701",{"full":{"rows":[{"code":"25-1192","title":"Family and Consumer Sciences Teachers, Postsecondary","metrics":{"C_work":15.423698580070772,"A":12.622001063829789,"U":23.984381914893618,"C":36.6063829787234},"weight":1.0}]}});

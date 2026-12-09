@@ -1,0 +1,11 @@
+How to cite
+
+The measures, samples, and limitations are described in the paper; please cite both when using values from this explorer.
+
+The paper
+Liu, R., & Glave, C. Z. (2026a). Degrees of exposure: Higher education and inequality in the age of generative AI [Working paper]. University of Wisconsin–Madison.
+
+The explorer
+Liu, R., & Glave, C. Z. (2026b). MAP: Majors & AI Profiles (Release 2026-12-08-exact-direct) [Interactive data explorer]. https://ranliupenn.github.io/majors-ai/
+
+Release 2026-12-08-exact-direct · December 8, 2026

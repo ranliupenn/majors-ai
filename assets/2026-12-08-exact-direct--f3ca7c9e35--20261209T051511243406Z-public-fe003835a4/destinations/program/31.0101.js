@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/31.0101",{"full":{"rows":[{"code":"25-1193","title":"Recreation and Fitness Studies Teachers, Postsecondary","metrics":{"C_work":14.018144750384108,"A":11.85067515779982,"U":26.38196686203787,"C":38.23264201983769},"weight":1.0}]}});

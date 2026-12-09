@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/38.0199",{"full":{"rows":[{"code":"25-1126","title":"Philosophy and Religion Teachers, Postsecondary","metrics":{"C_work":15.368171755821054,"A":14.464163000694604,"U":28.693975457281777,"C":43.158138457976385},"weight":1.0}]}});

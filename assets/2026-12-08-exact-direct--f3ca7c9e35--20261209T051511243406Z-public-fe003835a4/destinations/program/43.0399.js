@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/43.0399",{"full":{"rows":[{"code":"25-1111","title":"Criminal Justice and Law Enforcement Teachers, Postsecondary","metrics":{"C_work":13.301401070851782,"A":11.684062320998969,"U":25.52524000458243,"C":37.20930232558139},"weight":1.0}]}});

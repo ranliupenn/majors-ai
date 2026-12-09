@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/04.0803",{"full":{"rows":[{"code":"25-1031","title":"Architecture Teachers, Postsecondary","metrics":{"C_work":13.297567804515646,"A":11.405767711962834,"U":22.670887340301977,"C":34.07665505226481},"weight":1.0}]}});

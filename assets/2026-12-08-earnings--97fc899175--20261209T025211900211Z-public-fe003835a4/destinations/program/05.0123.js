@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("destinations/program/05.0123",{"full":{"rows":[{"code":"25-1062","title":"Area, Ethnic, and Cultural Studies Teachers, Postsecondary","metrics":{"C_work":0.17085006846188955,"A":1.1537813783660427,"U":3.1935486079415787,"C":4.3473299863076225},"weight":1.0}]}});

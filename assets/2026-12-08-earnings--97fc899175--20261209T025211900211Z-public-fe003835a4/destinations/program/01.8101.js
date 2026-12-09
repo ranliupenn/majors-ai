@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("destinations/program/01.8101",{"full":{"rows":[{"code":"29-1131","title":"Veterinarians","metrics":{"C_work":3.516639505191394,"A":9.42464416058394,"U":4.637855839416058,"C":14.062499999999998},"weight":0.5},{"code":"25-1071","title":"Health Specialties Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});

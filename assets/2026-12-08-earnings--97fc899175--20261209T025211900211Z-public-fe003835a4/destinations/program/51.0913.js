@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("destinations/program/51.0913",{"full":{"rows":[{"code":"29-9091","title":"Athletic Trainers","metrics":{"C_work":4.649236594276028,"A":15.407381086247609,"U":11.15283481389857,"C":26.56021590014618},"weight":0.5},{"code":"25-1071","title":"Health Specialties Teachers, Postsecondary","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});

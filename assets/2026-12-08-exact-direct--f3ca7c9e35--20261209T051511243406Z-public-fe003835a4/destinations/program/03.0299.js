@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/03.0299",{"full":{"rows":[{"code":"25-1043","title":"Forestry and Conservation Science Teachers, Postsecondary","metrics":{"C_work":16.714899897266932,"A":14.324835636515912,"U":27.4255831239531,"C":41.75041876046901},"weight":1.0}]}});

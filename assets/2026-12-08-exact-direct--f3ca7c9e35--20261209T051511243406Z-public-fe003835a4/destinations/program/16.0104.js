@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/16.0104",{"full":{"rows":[{"code":"25-1123","title":"English Language and Literature Teachers, Postsecondary","metrics":{"C_work":14.00745537513476,"A":13.739049617378424,"U":28.439836254422776,"C":42.1788858718012},"weight":1.0}]}});

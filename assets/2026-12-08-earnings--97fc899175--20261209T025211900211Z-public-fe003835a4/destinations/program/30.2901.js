@@ -1,1 +1,0 @@
-window.MAP_FILES.receive("destinations/program/30.2901",{"full":{"rows":[{"code":"19-3093","title":"Historians","metrics":{"C_work":4.679271303424475,"A":8.171960445978232,"U":19.68840589328378,"C":27.86036633926201},"weight":1.0}]}});

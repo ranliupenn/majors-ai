@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/13.9999",{"full":{"rows":[{"code":"25-1081","title":"Education Teachers, Postsecondary","metrics":{"C_work":13.353631887475975,"A":11.626184891341842,"U":25.202606645969876,"C":36.82879153731171},"weight":1.0}]}});

@@ -1,0 +1,1 @@
+window.MAP_FILES.receive("destinations/program/51.0202",{"full":{"rows":[{"code":"25-1071","title":"Health Specialties Teachers, Postsecondary","metrics":{"C_work":14.22263840561947,"A":11.632463377475682,"U":25.822124692370796,"C":37.45458806984648},"weight":0.5},{"code":"29-1181","title":"Audiologists","metrics":{"C_work":0.0,"A":0.0,"U":0.0,"C":0.0},"weight":0.5}]}});
