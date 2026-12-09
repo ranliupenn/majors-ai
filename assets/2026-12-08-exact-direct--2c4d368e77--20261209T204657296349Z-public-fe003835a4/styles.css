@@ -45,8 +45,6 @@ nav .about-link { display: flex; align-items: center; justify-content: center; b
 .about-link:hover { text-decoration: underline; }
 main { max-width: 1192px; margin: auto; padding: 0 32px; }
 .intro { text-align: center; max-width: 830px; margin: auto; padding: 66px 0 30px; }
-.intro .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 19px; }
-.intro .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
 .intro > p:last-child { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.75; }
 .finder { max-width: 850px; margin: 0 auto; border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); padding: 26px 30px 22px; box-shadow: var(--shadow); }
 .finder.compact { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 18px; max-width: none; margin-top: 28px; padding: 14px 18px; }
@@ -394,7 +392,6 @@ footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1
   .intro { padding-top: 34px; }
   .intro h1 { font-size: 40px; letter-spacing: -1.4px; margin-bottom: 19px; }
   .intro h1 br { display: none; }
-  .intro .eyebrow { font-size: 11px; letter-spacing: 1.2px; }
   .finder { padding: 20px 16px 17px; }
   .finder.compact { display: block; margin-top: 22px; padding: 12px 14px 5px; }
   .search-box { flex-wrap: wrap; gap: 0; padding: 5px; }
