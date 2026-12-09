@@ -124,10 +124,14 @@ function relativePositionMarkup(program) {
   const statement=position.below===0 ? `No ${position.unit} have lower exposure.` : `Higher exposure than ${metricNumber(position.percentile,'C_work','%')} of ${position.unit}.`;
   return `<div class="relative-position"><span class="relative-label">Compared with other ${state.scope==='acs'?'degree fields':'majors'}</span><strong>${statement}</strong><span>Reference: ${count(position.total)} ${position.unit}. ${state.scope==='acs'?'Shared field rank.':esc(scopeLabels[state.scope])+'.'}</span></div>`;
 }
+function percentileReferenceRow(program,metric,label) {
+  const position=metricRelativePosition(program,metric);
+  if(!position)return '';
+  return `<div><dt>${esc(label)}</dt><dd><strong>${count(position.below)} of ${count(position.total)}</strong> lower scores<span>${count(position.tied)} tied</span></dd></div>`;
+}
 function relativePositionDetail(program) {
-  const position=workRelativePosition(program);
-  if(!position) return '';
-  return `<p><b>Work-related exposure percentile comparison:</b> ${count(position.below)} of ${count(position.total)} ${position.unit} have strictly lower scores; ${count(position.tied)} have the same score, including this ${state.scope==='acs'?'field':'major'}. Each ${state.scope==='acs'?'eligible ACS field':'supported major'} counts once. The reference stays fixed when you search, filter, or choose comparison majors. Ties within 0.000000001 point are treated as equal. This rank is descriptive and does not incorporate sampling uncertainty.</p>`;
+  if(!workRelativePosition(program))return '';
+  return `<section class="estimate-section"><h4>Percentile references</h4><dl class="reference-list">${percentileReferenceRow(program,'C_work','Work-related exposure')}${modeRelativePositionDetails(program)}</dl><p>Each measure is ranked within its own distribution, with equal weight for each ${state.scope==='acs'?'eligible ACS degree field':'supported major'} under ${esc(scopeLabels[state.scope].toLowerCase())}. References stay fixed when searching, filtering or comparing majors. Ties include this ${state.scope==='acs'?'field':'major'} and use a tolerance of 0.000000001 point. Ranks are descriptive and do not incorporate sampling uncertainty.</p></section>`;
 }
 function modeRelativePositionMarkup(program,metric) {
   const position=metricRelativePosition(program,metric);
@@ -137,14 +141,23 @@ function modeRelativePositionMarkup(program,metric) {
   return `<p class="mode-rank" data-rank-metric="${metric}"><strong>${statement}</strong></p>`;
 }
 function modeRelativePositionDetails(program) {
-  const rows=[['A','Automation'],['U','Augmentation']].map(([metric,label])=>{
-    const position=metricRelativePosition(program,metric);
-    if(!position) return '';
-    const statement=position.below===0 ? 'No reference scores are lower.' : `Higher than ${metricNumber(position.percentile,metric,'%')} of ${position.unit}.`;
-    return `<div><dt>${label} exposure, all contexts</dt><dd>${statement}<span>${count(position.below)} of ${count(position.total)} have lower scores; ${count(position.tied)} are tied, including this ${state.scope==='acs'?'field':'major'}.</span></dd></div>`;
-  }).filter(Boolean);
-  if(!rows.length) return '';
-  return `<section class="mode-percentiles" aria-label="Automation and augmentation percentile reference details"><h4>Automation and augmentation percentile details</h4><dl>${rows.join('')}</dl><p>Each measure is ranked within its own distribution, using equal weight for each ${state.scope==='acs'?'eligible ACS degree field':'supported major'} under ${esc(scopeLabels[state.scope].toLowerCase())}. These ranks stay fixed when filtering. Use the point scores to compare automation and augmentation amounts; their percentile ranks describe different distributions.</p></section>`;
+  return percentileReferenceRow(program,'A','Automation exposure, all contexts')+percentileReferenceRow(program,'U','Augmentation exposure, all contexts');
+}
+function estimateFacts(program) {
+  const estimate=score(program),field=acsField(program);
+  if(!estimate)return '';
+  const rows=[
+    ['All-context total exposure',fmt(estimate.C)+' points','Automation + augmentation'],
+    ['Automation share',estimate.R==null?'Undefined':fmt(estimate.R)+'%',estimate.R==null?'Total exposure is zero.':'Share of all-context exposure.',interval(program,'R')],
+    ['Program completions',count(program.total),'IPEDS awards']
+  ];
+  if(state.scope==='acs')rows.push(
+    ['ACS field respondents',count(field.respondents),''],
+    ['Respondents with scored occupations',count(field.scored_respondents),''],
+    ['Scored survey-weight share',fmt(field.scored_person_weight_share*100)+'%','Share with scored occupations']
+  );
+  else rows.push(['Scored occupational links',count(estimate.supported_links)+' of '+count(estimate.link_count),fmt(estimate.occupational_link_support*100)+'% with usable denominators']);
+  return `<section class="estimate-section"><h4>Exposure and sample</h4><dl class="estimate-facts">${rows.map(([label,value,note,extra=''])=>`<div><dt>${esc(label)}</dt><dd><strong>${value}</strong>${note?`<span>${note}</span>`:''}${extra}</dd></div>`).join('')}</dl></section>`;
 }
 function scopeTag(scope) { return `<span class="scope-tag"><i class="shape ${scope}" aria-hidden="true"></i>${scopeLabels[scope]}</span>`; }
 function setView(view) {
@@ -283,17 +296,24 @@ function estimateNotice(program) {
 function destinationKey(program) { return state.scope==='acs'?(acsField(program)?'field/'+program.acs_field_code:null):'program/'+program.cip; }
 function destinationPercent(fraction) { return fraction>0&&fraction<0.001?'&lt;0.1%':fmt(fraction*100)+'%'; }
 function destinationTable(rows,acs) {
-  return `<div class="scroll-table"><table class="destination-table"><thead><tr><th>Occupation</th>${acs?'<th>Observed share</th>':''}<th>Weight in score</th><th>Work-related points</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${esc(row.title)}<small>${acs?'Census occupation':'SOC'} ${esc(row.code)}</small></td>${acs?`<td>${destinationPercent(row.observed_share)}</td>`:''}<td>${row.metrics?destinationPercent(row.weight):'Not included'}</td><td>${row.metrics?`<b>${fmt(row.metrics.C_work)}</b><small>Automation ${fmt(row.metrics.A)}<br>Augmentation ${fmt(row.metrics.U)}</small>`:'No supported score'}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll-table"><table class="destination-table"><thead><tr><th scope="col">Occupation</th><th scope="col">Work-related points</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${esc(row.title)}<small>${acs?'Census occupation':'SOC'} ${esc(row.code)}</small>${acs?`<small class="destination-shares">Observed share: ${destinationPercent(row.observed_share)}<br>Weight in score: ${row.metrics?destinationPercent(row.weight):'Not included'}</small>`:''}</td><td>${row.metrics?`<b>${fmt(row.metrics.C_work)}</b><small>Automation ${fmt(row.metrics.A)}<br>Augmentation ${fmt(row.metrics.U)}</small>`:'No supported score'}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function destinationMarkup(program,record) {
   const acs=state.scope==='acs',part=acs?record:record[state.scope];
   if(!part||!score(program))return '<p>No supported occupational breakdown is available under this destination definition.</p>';
   const rows=part.rows,limit=state.destinationLimits.get(program.cip+':'+state.scope)??10;
   const shown=rows.slice(0,limit),remaining=rows.slice(limit);
-  const explanation=acs?`<p>Observed occupations for the shared <b>${esc(acsField(program).label)}</b> degree field, using ${esc(data.metadata.acs_period_label)} ACS data. These are broader Census occupation categories, which can combine detailed SOC occupations.</p><p><b>Observed share</b> counts all employed graduates in this field. <b>Weight in score</b> counts only those with supported occupational scores, then rescales their weights to 100%. Supported occupations represent ${fmt(part.scored_share*100)}% of the field’s survey weight.</p>`:'<p>These are mapped occupational links, rather than observed employment shares. Every occupation with a usable task denominator receives equal weight. The list describes the selected crosswalk, not every possible career.</p>';
+  const explanation=acs?`<p>Observed occupations for the shared <b>${esc(acsField(program).label)}</b> degree field, using ${esc(data.metadata.acs_period_label)} ACS data. These are broader Census occupation categories, which can combine detailed SOC occupations.</p><p><b>Observed share</b> counts all employed graduates in this field. <b>Weight in score</b> counts only those with supported occupational scores, then rescales their weights to 100%. Supported occupations represent ${fmt(part.scored_share*100)}% of the field’s survey weight.</p>`:'<p>These are mapped occupational links, rather than observed employment shares. The list describes the selected crosswalk, not every possible career.</p>';
+  const supported=rows.filter(row=>row.metrics);
   const share=acs?'observed_share':'weight',shownShare=shown.reduce((sum,row)=>sum+row[share],0),remainingShare=remaining.reduce((sum,row)=>sum+row[share],0);
-  const denominator=acs?'of survey-weighted employed graduates in this degree field':'of the score’s occupational weight';
-  const summary=`<p class="destination-summary" data-destination-summary tabindex="-1" role="status" aria-live="polite">Showing ${count(shown.length)} of ${count(rows.length)} ${acs?'observed':'linked'} ${rows.length===1?'occupation':'occupations'}. The occupations shown account for ${destinationPercent(shownShare)} ${denominator}. ${remaining.length?`The remaining ${count(remaining.length)} account for ${destinationPercent(remainingShare)}.`:'No occupations remain hidden.'}</p>`;
+  const displayCount=remaining.length?`${count(shown.length)} of ${count(rows.length)}`:`all ${count(rows.length)}`;
+  let summaryText;
+  if(acs)summaryText=`Showing ${displayCount} observed occupations, representing ${destinationPercent(shownShare)} of survey-weighted employed graduates in this degree field.`;
+  else if(rows.length===1&&supported.length===1)summaryText=`Showing the linked occupation (${destinationPercent(supported[0].weight)} of the score).`;
+  else if(supported.length>0&&supported.length===rows.length)summaryText=`Showing ${displayCount} linked occupations, equally weighted at ${destinationPercent(1/supported.length)} each.`;
+  else summaryText=`Showing ${displayCount} linked occupations. ${supported.length===1?'The supported occupation carries 100.0% of the score.':supported.length?`Each of the ${count(supported.length)} supported occupations carries ${destinationPercent(1/supported.length)} of the score.`:'No occupation has a supported score.'}`;
+  if(remaining.length)summaryText+=` The remaining ${count(remaining.length)} account for ${destinationPercent(remainingShare)}${acs?'':' of the score’s occupational weight'}.`;
+  const summary=`<p class="destination-summary" data-destination-summary tabindex="-1" role="status" aria-live="polite">${summaryText}</p>`;
   return explanation+`<p>${acs?'Observed occupations are ordered by observed share':'Linked occupations are ordered by contribution to work-related exposure'}. Work-related scores use exposure points; automation and augmentation include all contexts.</p>`+destinationTable(shown,acs)+summary+(remaining.length?'<button type="button" class="text-button destination-more" data-more-destinations>Show next 10 occupations</button>':'');
 }
 function renderDestinationPanel(program) {
@@ -324,31 +344,17 @@ function earningsMarkup(program) {
   const source=data.metadata.earnings,earnings=program.earnings;
   if(!source||!earnings)return '';
   const available=earnings.median!=null;
-  return `<details class="earnings-context" aria-label="Graduate earnings context"><summary>What do graduates in this field earn?</summary><div class="earnings-content"><p class="earnings-value">${available?'$'+count(earnings.median)+'<small> per year</small>':'<span class="earnings-unavailable">Not available</span>'}</p>${available?'':'<p class="earnings-field">College Scorecard does not publish a five-year earnings estimate for this field. Estimates may be unavailable because of limited historical data or privacy and reliability requirements.</p>'}<p class="earnings-label">Median earnings ${source.years_after_completion} years after completing a bachelor’s degree</p><p class="earnings-source"><a href="${esc(source.source_url)}">College Scorecard</a> · ${source.dollar_year} dollars</p><p class="earnings-field">${earnings.field_label?`National estimate for ${esc(earnings.field_label)}, CIP ${esc(earnings.field_code)}.`:`CIP field ${esc(earnings.field_code)}.`} ${available?'Shared across related programs.':''}</p><p class="earnings-scope-note">This field earnings measure stays the same across career-destination definitions.</p><div class="earnings-population"><h5>Who is included?</h5><p>${esc(source.population)} Graduates who later completed additional credentials can be included. This is a historical field benchmark, rather than a prediction of your earnings.</p><p>Graduation cohorts: ${esc(source.graduation_cohorts)}. Earnings measured in ${esc(source.earnings_years)}, expressed in ${source.dollar_year} dollars.</p><p>The four-digit CIP field is broader than the six-digit program shown above. ${count(earnings.assigned_program_count)} reference ${earnings.assigned_program_count===1?'program uses':'programs use'} this field${available?' estimate':''}. These are separate records from the occupational exposure data.</p><p>Source: <a href="${esc(source.source_url)}">College Scorecard</a>, release ${esc(source.source_release_date)}. <a href="${esc($('.about-link').getAttribute?.('href')||'data-and-methods.html')}#earnings">Earnings methods</a>.</p></div></div></details>`;
-}
-function earningsComparison() {
-  if(!data.metadata.earnings||state.selected.length<2)return '';
-  return `<div class="scroll-table"><table class="earnings-comparison"><caption>Graduate earnings context</caption><thead><tr><th scope="col">Measure</th>${state.selected.map(cip=>`<th scope="col">${esc(programTitle(byCip[cip]))}</th>`).join('')}</tr></thead><tbody><tr><th scope="row">Median annual earnings, ${data.metadata.earnings.years_after_completion} years after completion<small>${data.metadata.earnings.dollar_year} dollars · National bachelor’s field estimate</small></th>${state.selected.map(cip=>{const e=byCip[cip].earnings;return `<td>${e?.median!=null?'$'+count(e.median):'Not available'}<small>${esc(e?.field_label||'CIP field '+(e?.field_code||''))} · CIP ${esc(e?.field_code)}${e?.median!=null?'<br>Shared field estimate':''}</small></td>`;}).join('')}</tr></tbody></table></div>`;
+  return `<details class="earnings-context" aria-label="Graduate earnings context"><summary>What do graduates in this field earn?</summary><div class="earnings-content"><p class="earnings-value">${available?'$'+count(earnings.median)+'<small> per year</small>':'<span class="earnings-unavailable">Not available</span>'}</p>${available?'':'<p class="earnings-field">College Scorecard does not publish a five-year earnings estimate for this field. Estimates may be unavailable because of limited historical data or privacy and reliability requirements.</p>'}<p class="earnings-label">Median earnings ${source.years_after_completion} years after completing a bachelor’s degree</p><p class="earnings-source"><a href="${esc(source.source_url)}">College Scorecard</a> · ${source.dollar_year} dollars</p><p class="earnings-field">${earnings.field_label?`National estimate for ${esc(earnings.field_label)}, CIP ${esc(earnings.field_code)}.`:`CIP field ${esc(earnings.field_code)}.`}</p><p class="earnings-scope-note">This field earnings measure stays the same across career-destination definitions.</p><div class="earnings-population"><h5>Whose earnings are included?</h5><p>${esc(source.population)} Graduates with later qualifications may be included.</p><p>Graduation years: ${esc(source.graduation_cohorts)}. Earnings years: ${esc(source.earnings_years)}.</p><p>Related programs share one broader-field earnings estimate. These historical figures do not predict your earnings.</p><p>College Scorecard release: ${esc(source.source_release_date)} · <a href="${esc($('.about-link').getAttribute?.('href')||'data-and-methods.html')}#earnings">Earnings methods</a></p></div></div></details>`;
 }
 function programProfile(program,index=0) {
   const estimate=score(program),field=acsField(program);
-  const shared=state.scope==='acs' ? field ? `<div class="field-notice"><b>Shared ACS field estimate</b>${esc(field.label)} (${field.code})<br>Assigned to ${field.assigned_program_count} reference ${field.assigned_program_count===1?'program':'programs'}; estimated at the degree-field level.</div>` : '<div class="field-notice"><b>No eligible ACS field estimate</b>This major has no currently supported ACS assignment.</div>' : '';
+  const shared=state.scope==='acs' ? field ? `<div class="field-notice"><b>ACS degree field</b>${esc(field.label)} (${field.code})<br>Estimated at the degree-field level.${field.assigned_program_count>1?'<br>This estimate is shared across related programs within the same degree-field.':''}</div>` : '<div class="field-notice"><b>No eligible ACS field estimate</b>This major has no currently supported ACS assignment.</div>' : '';
   let content='';
   if(estimate) {
-    content=`<div class="score-hero"><div class="score-heading"><span class="label"><i class="metric-dot" style="background:${metricColors.C_work}" aria-hidden="true"></i>Work-related AI exposure</span><span class="scale-label">0–100</span></div><div class="score-value">${metricNumber(estimate.C_work,'C_work')}<small>exposure points</small></div>${track(estimate.C_work,metricColors.C_work,'primary',true)}<div class="track-scale"><span>0</span><span>100</span></div>${interval(program,'C_work')}${relativePositionMarkup(program)}</div><section class="mode-section"><h4>Two forms of AI use</h4><p>All contexts, using the same 0–100 point scale.</p>${[['A','Automation','AI carrying out tasks'],['U','Augmentation','Interactive assistance with tasks']].map(([metric,title,explanation])=>`<div class="mode-block"><div class="mode-row"><span><i class="metric-dot" style="background:${metricColors[metric]}" aria-hidden="true"></i>${title}</span><strong>${metricNumber(estimate[metric],metric)}<small> pts</small></strong></div><p class="mode-explanation">${explanation}</p>${track(estimate[metric],metricColors[metric],'detail',true)}${interval(program,metric)}${modeRelativePositionMarkup(program,metric)}</div>`).join('')}<p class="fine-print mode-note">Automation and augmentation add to all-context exposure, not the work-related score above. Percentiles compare each measure within its own distribution.</p></section>`;
-    content+=`<details><summary>More detail about this estimate</summary>${relativePositionDetail(program)}${modeRelativePositionDetails(program)}<p>All-context total exposure: <b>${fmt(estimate.C)} points</b>, equal to automation + augmentation.</p><p>Automation share: <b>${estimate.R==null?'Undefined':fmt(estimate.R)+'%'}</b>${estimate.R==null?' because total exposure is zero.':'. This is the automation component’s share of all-context exposure, not a percentage of jobs.'}</p>${interval(program,'R')}<p>${count(program.total)} program completions (IPEDS awards).</p>${state.scope==='acs'?`<p>ACS field respondents: ${count(field.respondents)}; scored: ${count(field.scored_respondents)}. Scored survey-weight share: ${fmt(field.scored_person_weight_share*100)}%.</p>`:`<p>${estimate.supported_links} of ${estimate.link_count} occupational links have usable denominators (${fmt(estimate.occupational_link_support*100)}%). No survey confidence interval is attached to this crosswalk score.</p>`}</details>`;
+    content=`<div class="score-hero"><div class="score-heading"><span class="label"><i class="metric-dot" style="background:${metricColors.C_work}" aria-hidden="true"></i>Work-related AI exposure</span><span class="scale-label">0–100</span></div><div class="score-value">${metricNumber(estimate.C_work,'C_work')}<small>exposure points</small></div>${track(estimate.C_work,metricColors.C_work,'primary',true)}<div class="track-scale"><span>0</span><span>100</span></div>${interval(program,'C_work')}${relativePositionMarkup(program)}</div><section class="mode-section"><h4>Two forms of AI use</h4><p>All contexts, using the same 0–100 point scale.</p>${[['A','Automation','AI carrying out tasks'],['U','Augmentation','Interactive assistance with tasks']].map(([metric,title,explanation])=>`<div class="mode-block"><div class="mode-row"><span><i class="metric-dot" style="background:${metricColors[metric]}" aria-hidden="true"></i>${title}</span><strong>${metricNumber(estimate[metric],metric)}<small> pts</small></strong></div><p class="mode-explanation">${explanation}</p>${track(estimate[metric],metricColors[metric],'detail',true)}${interval(program,metric)}${modeRelativePositionMarkup(program,metric)}</div>`).join('')}</section>`;
+    content+=`<details><summary>More detail about this estimate</summary>${relativePositionDetail(program)}${estimateFacts(program)}</details>`;
   } else content='<div class="empty"><b>No supported estimate for this destination definition.</b><p>There is insufficient evidence or support for this assignment. Missing does not mean zero. Choose another career-destination definition above to inspect available estimates.</p></div>';
   return `<article class="profile" id="profile-${program.cip.replace('.','-')}" style="--scope-accent:${colors[state.scope]}" tabindex="-1" aria-label="${esc(programTitle(program))} profile"><div class="profile-top"><span class="profile-index">MAJOR ${String(index+1).padStart(2,'0')}</span><button class="remove" data-remove="${program.cip}" aria-label="Remove ${esc(programTitle(program))} from comparison">×</button><h3>${esc(programTitle(program))}</h3><p>CIP ${program.cip}</p></div>${shared}${estimateNotice(program)}${content}<details class="occupational-details" data-destinations="${program.cip}" ${state.destinationOpen.has(program.cip)?'open':''}><summary>Which occupations shape this profile?</summary><div id="destination-list-${program.cip.replace('.','-')}"></div></details>${earningsMarkup(program)}</article>`;
-}
-function comparisonSentence(a,b) {
-  const left=score(a),right=score(b);
-  if(!left||!right) return `A complete profile comparison for ${programTitle(a)} and ${programTitle(b)} is unavailable under ${scopeLabels[state.scope].toLowerCase()}. Missing values have not been replaced with another scope.`;
-  if(state.scope==='acs'&&a.acs_field_code===b.acs_field_code) return `${programTitle(a)} and ${programTitle(b)} share the ACS estimate for ${acsField(a).label}. Their identical values represent one degree-field estimate.`;
-  const part=(metric,label)=>{
-    const difference=left[metric]-right[metric],rounded=Math.round(left[metric]*10)-Math.round(right[metric]*10);
-    return Math.abs(difference)<1e-10?`the same ${label}`:rounded===0?`${label} within 0.1 point of the other estimate`:`${difference>0?'higher':'lower'} ${label}`;
-  };
-  return `${programTitle(a)} has ${part('A','automation exposure')} and ${part('U','augmentation exposure')} compared with ${programTitle(b)}, using ${scopeLabels[state.scope].toLowerCase()}. This is a descriptive comparison.`;
 }
 function renderWorkspace() {
   const hasSelection=state.selected.length>0||pendingMajors.size>0;
@@ -366,9 +372,6 @@ function renderWorkspace() {
   $('#profiles').classList.toggle('single',state.selected.length===1);
   $('#profiles').innerHTML=state.selected.map((cip,index)=>programProfile(byCip[cip],index)).join('');
   $('#profiles').querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>removeProgram(button.dataset.remove)));
-  $('#comparison-summary').textContent=state.selected.length>=2?state.selected.slice(1).map(cip=>comparisonSentence(byCip[state.selected[0]],byCip[cip])).join(' '):'';
-  $('#comparison-insight').hidden=state.selected.length<2;
-  $('#earnings-comparison').innerHTML=earningsComparison();
   $('#profiles').querySelectorAll('[data-destinations]').forEach(details=>{
     const program=byCip[details.dataset.destinations];
     details.addEventListener('toggle',()=>{if(details.open){state.destinationOpen.add(program.cip);renderDestinationPanel(program);}else state.destinationOpen.delete(program.cip);});

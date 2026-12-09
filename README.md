@@ -20,7 +20,7 @@ Higher scores indicate greater task-linked exposure. They do not predict individ
 
 ACS estimates describe broader degree fields and are shared across related majors. Program-score distributions and survey confidence intervals describe different kinds of variation.
 
-See [Data and methods](assets/2026-12-08-earnings--97fc899175--20261209T001251051696Z-public-fe003835a4/data-and-methods.html) for source references, populations, construction and limitations.
+See [Data and methods](assets/2026-12-08-earnings--97fc899175--20261209T025211900211Z-public-fe003835a4/data-and-methods.html) for source references, populations, construction and limitations.
 
 ## How to cite
 
