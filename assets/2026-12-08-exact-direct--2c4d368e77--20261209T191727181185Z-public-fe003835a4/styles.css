@@ -297,10 +297,23 @@ svg circle[data-point]:hover { stroke: var(--ink); stroke-width: 2.5px; fill-opa
 .about > p { font-size: 14px; color: var(--muted); margin-bottom: 23px; }
 .about .disclosure { padding: 17px 0; }
 .about .disclosure summary { font-size: 14px; }
-.citation-content { margin: 16px 0; overflow-wrap: anywhere; }
-.citation-label { font-size: 13px; font-weight: 700; margin: 18px 0 5px; }
+.citation-content { max-width: 900px; margin: 20px 0 0; overflow-wrap: anywhere; }
+.citation-intro { max-width: 78ch; margin: 0 0 4px; font-size: 15px; }
+.citation-entry { display: grid; grid-template-columns: 130px minmax(0,1fr); column-gap: 28px; row-gap: 7px; padding: 20px 0; }
+.citation-entry + .citation-entry { border-top: 1px solid var(--line); }
+.citation-entry .citation-label { font-family: inherit; font-size: 15px; font-weight: 650; line-height: 1.7; margin: 0; letter-spacing: normal; }
+.citation-entry .apa-reference { margin-bottom: 0; }
+.citation-release { color: var(--muted); font-size: 14px; margin: 2px 0 0 158px; }
+.citation-actions { margin: 16px 0 0 158px; }
+.citation-notes { max-width: 900px; display: grid; gap: 8px; border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; overflow-wrap: anywhere; }
+.citation-notes p { margin: 0; font-size: 14px; line-height: 1.7; }
+.citation-notes .development-credit { color: var(--muted); }
 .apa-reference { margin: 0 0 14px 22px; text-indent: -22px; line-height: 1.7; }
 .print-citation { display: none; }
+@media (max-width: 640px) {
+  .citation-entry { grid-template-columns: minmax(0,1fr); padding: 18px 0; }
+  .citation-release, .citation-actions { margin-left: 0; }
+}
 footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding: 25px 0 30px; color: var(--muted); font-size: 13px; }
 #status { color: var(--ink); background: #e7edef; border-left: 3px solid #9cb4c0; border-radius: 0 6px 6px 0; margin-top: 18px; padding: 12px 16px; font-size: 14px; }
 #status:empty { display: none; }
